@@ -4,7 +4,7 @@ const AnalysisContext = createContext(null);
 const AnalysisDispatchContext = createContext(null);
 
 const initialState = {
-  step: 'upload',
+  step: 'landing',
   masterVideo: null,
   playerVideo: null,
   masterPoses: null,
@@ -58,6 +58,7 @@ function analysisReducer(state, action) {
     case 'RESET':
       return {
         ...initialState,
+        step: 'upload',
         processingStatus: { stage: 'idle', progress: 0, message: '' },
       };
     default:
